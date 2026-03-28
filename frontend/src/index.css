@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+
+  body {
+    @apply font-body bg-earth-50 text-earth-900 antialiased;
+  }
+
+  h1, h2, h3, h4, h5 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  /* Scrollbar personalizado */
+  .scrollbar-thin::-webkit-scrollbar { width: 5px; height: 5px; }
+  .scrollbar-thin::-webkit-scrollbar-track { @apply bg-transparent; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { @apply bg-earth-300 rounded-full; }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover { @apply bg-earth-400; }
+
+  /* Animación de entrada */
+  .fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Badge de estado */
+  .badge-en_frio     { @apply bg-blue-100 text-blue-700; }
+  .badge-reservado   { @apply bg-amber-100 text-amber-700; }
+  .badge-vendido     { @apply bg-forest-100 text-forest-700; }
+  .badge-despachado  { @apply bg-purple-100 text-purple-700; }
+  .badge-baja        { @apply bg-red-100 text-red-600; }
+
+  .badge-borrador    { @apply bg-earth-100 text-earth-600; }
+  .badge-confirmada  { @apply bg-blue-100 text-blue-700; }
+  .badge-en_picking  { @apply bg-amber-100 text-amber-700; }
+  .badge-lista       { @apply bg-forest-100 text-forest-700; }
+  .badge-despachada  { @apply bg-purple-100 text-purple-700; }
+  .badge-facturada   { @apply bg-green-100 text-green-700; }
+  .badge-cancelada   { @apply bg-red-100 text-red-600; }
+}
